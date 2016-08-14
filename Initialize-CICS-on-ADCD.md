@@ -1,5 +1,7 @@
 # How to initialize CICS on ADCD z/OS 1.10:
-
+--
+pastebin version: http://pastebin.com/50P1q6j0
+--
 # 1. First install z/OS
      Follow this awesome tutorial http://pastebin.com/raw/umhdBsPu
 
