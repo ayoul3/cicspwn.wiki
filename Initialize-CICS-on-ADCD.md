@@ -38,8 +38,7 @@ How to initialize CICS on ADCD z/OS 1.10:
    4.1 Change the SIT table
 	   To activate the spool option in order to submit a JOB through CICS you should
 	   alter the SIT table.
-	   The source for the default one is located in :
-	   DFH320.CICS.ADFHSAMP(DFHSIT$$)
+	   The source for the default one is located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
 	   
 	   Change the line 76000 from "SPOOL=NO"  to SPOOL=YES.
 	   Ps : First use ISPF menu 3.4 to locate DFH320.CICS.ADFHSAMP.
