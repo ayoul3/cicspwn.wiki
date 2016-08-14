@@ -21,9 +21,8 @@ How to initialize CICS on ADCD z/OS 1.10:
 
 	Access FTP on 192.168.0.211 to see if it works.
 
-2. Start CICS via MVS console:
-   In The c3270 You Opened first type:
-   S CICSTS32
+2. Start CICS via MVS console
+   In The c3270 You Opened first type: S CICSTS32
    
 3. Launch CICS via VTAM
    Open a new c3270 console and choose CICS.
@@ -31,13 +30,11 @@ How to initialize CICS on ADCD z/OS 1.10:
    It should display the pannel "Discard, Inquire, Perform, Set"
    
 4. Stop CICS
-   In The c3270 You Opened first type:
-   F CICSTS32,CEMT P SHUTDOWN IMM
+   In The c3270 You Opened first type: F CICSTS32,CEMT P SHUTDOWN IMM
    
 4. (optionnal) Activate SPOOL options
    4.1 Change the SIT table
-	   To activate the spool option in order to submit a JOB through CICS you should
-	   alter the SIT table.
+	   To activate the spool option in order to submit a JOB through CICS you should alter the SIT table.
 	   The source for the default one is located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
 	   
 	   Change the line 76000 from "SPOOL=NO"  to SPOOL=YES.
