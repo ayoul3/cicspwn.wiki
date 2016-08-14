@@ -44,7 +44,8 @@
 			Type "e" in the space left to the DATASET's name
 			then type "e" left to the dataset's DFHSIT$$ name.
 
-   ###5.2 Compile new SIT table		
+   ###5.2 Compile new SIT table
+		
        Submit the following JOB to compile the SIT table
        	
        //CICSASM JOB (1234566),CLASS=A
@@ -59,11 +60,16 @@
        The new SIT table is produced in DFH320.CICS.SDFHAUTH(DFHSIT)
 		
    ###5.3 Replace the existing SIT Table
+
        Open the PDS DFH320.CICS.SDFHAUTH ("e" left to the name of the PDS when using ISPF menu 3.4)
+
        Put "/" in front of DFHSIT6$ and choose the rename option to give it another name (DFHSIT5$ for instance)
        same for DFHSIT but this time make it DFHSIT6$
 	
    ###5.4 Stop CICS and Start it again	
+
        F CICSTS32,CEMT P SHUTDOWN IMM
+
        (wait 30 seconds)
+
        S CICSTS32
