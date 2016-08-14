@@ -3,7 +3,8 @@ How to initialize CICS on ADCD z/OS 1.10:
 1. First install z/OS on your box with the help of this article :
     http://pastebin.com/raw/umhdBsPu
 
-	Ps: in the communication section, use rather this portion : 
+	Ps: in the communication section, use rather this configuration :
+ 
 		MAKE IT LOOK LIKE THIS:
 
 				000090 DEVICE CTCA1 CTC e20
