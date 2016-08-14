@@ -55,6 +55,7 @@
        //ASSEM.SYSUT1 DD DISP=SHR,DSN=DFH320.CICS.ADFHSAMP(DFHSIT$$)
        //
 		
+       
        The new SIT table is produced in DFH320.CICS.SDFHAUTH(DFHSIT)
 		
    ###5.3 Replace the existing SIT Table
