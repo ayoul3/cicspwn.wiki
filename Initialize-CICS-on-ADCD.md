@@ -1,7 +1,6 @@
 How to initialize CICS on ADCD z/OS 1.10:
 
-1. First install z/OS on your box with the help of this article :
-    http://pastebin.com/raw/umhdBsPu
+1. First install z/OS on your box with the help of this article http://pastebin.com/raw/umhdBsPu
 
 	Ps: in the communication section, use rather this configuration :
  
@@ -21,19 +20,20 @@ How to initialize CICS on ADCD z/OS 1.10:
 
 	Access FTP on 192.168.0.211 to see if it works.
 
-2. Start CICS via MVS console
+2. ## Start CICS via MVS console
+
    In The c3270 You Opened first type: S CICSTS32
    
-3. Launch CICS via VTAM
+3. ## Launch CICS via VTAM
    Open a new c3270 console and choose CICS.
    Clear the screen and type CEMT
    It should display the pannel "Discard, Inquire, Perform, Set"
    
-4. Stop CICS
+4.##  Stop CICS
    In The c3270 You Opened first type: F CICSTS32,CEMT P SHUTDOWN IMM
    
-4. (optionnal) Activate SPOOL options
-   4.1 Change the SIT table
+5. ## (optionnal) Activate SPOOL options
+   ### 5.1 Change the SIT table
 	   To activate the spool option in order to submit a JOB through CICS you should alter the SIT table.
 	   The source for the default one is located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
 	   
@@ -42,25 +42,25 @@ How to initialize CICS on ADCD z/OS 1.10:
 			Type "e" in the space left to the DATASET's name
 			then type "e" left to the dataset's DFHSIT$$ name.
 
-	4.2 Compile new SIT table		
-	    Submit the following JOB to compile the SIT table
+   ### 5.2 Compile new SIT table		
+       Submit the following JOB to compile the SIT table
+       	
+       //CICSASM JOB (1234566),CLASS=A
+       //*
+       //JCLLIB JCLLIB ORDER=DFH320.XDFHINST
+       //ASMTAB EXEC PROC=DFHAUPLE,NAME=SDFHAUTH
+       //*
+       //ASSEM.SYSUT1 DD DISP=SHR,DSN=DFH320.CICS.ADFHSAMP(DFHSIT$$)
+       //
 		
-		//CICSASM JOB (1234566),CLASS=A
-		//*
-		//JCLLIB JCLLIB ORDER=DFH320.XDFHINST
-		//ASMTAB EXEC PROC=DFHAUPLE,NAME=SDFHAUTH
-		//*
-		//ASSEM.SYSUT1 DD DISP=SHR,DSN=DFH320.CICS.ADFHSAMP(DFHSIT$$)
-		//
+       The new SIT table is produced in DFH320.CICS.SDFHAUTH(DFHSIT)
 		
-		The new SIT table is produced in DFH320.CICS.SDFHAUTH(DFHSIT)
-		
-	4.3 Replace the existing SIT Table
-	    Open the PDS DFH320.CICS.SDFHAUTH ("e" left to the name of the PDS when using ISPF menu 3.4)
-		Put "/" in front of DFHSIT6$ and choose the rename option to give it another name (DFHSIT5$ for instance)
-		same for DFHSIT but this time make it DFHSIT6$
+   ### 5.3 Replace the existing SIT Table
+       Open the PDS DFH320.CICS.SDFHAUTH ("e" left to the name of the PDS when using ISPF menu 3.4)
+       Put "/" in front of DFHSIT6$ and choose the rename option to give it another name (DFHSIT5$ for instance)
+       same for DFHSIT but this time make it DFHSIT6$
 	
-	4.4 Stop CICS and Start it again	
-		F CICSTS32,CEMT P SHUTDOWN IMM
-		(wait 30 seconds)
-		S CICSTS32
+   ### 5.4 Stop CICS and Start it again	
+       F CICSTS32,CEMT P SHUTDOWN IMM
+       (wait 30 seconds)
+       S CICSTS32
