@@ -33,12 +33,10 @@
 ##4. Stop CICS
    In The c3270 You Opened first type: F CICSTS32,CEMT P SHUTDOWN IMM
    
-##5. (option 1) Activate the SPOOL and SEC options
+##5. (option 1) Activate the SPOOL
      Navigate to DFH320.SYSIN and edit the member DFH$SIP1
 
-     Change SEC=NO to SEC=YES
-
-     Add a line (type I1 left to any line), then type "SPOOL=YES,". Press enter
+     Add a line (type I1 left to TCT=NO), then type "SPOOL=YES,". Press enter
      
      Enter "SAVE" in the command line underneath.
      Stop then restart CICS
