@@ -33,13 +33,22 @@
 ##4. Stop CICS
    In The c3270 You Opened first type: F CICSTS32,CEMT P SHUTDOWN IMM
    
-##5. (optionnal) Activate SPOOL options
+##5. (option 1) Activate the SPOOL and SEC options
+     Navigate to DFH320.SYSIN and edit the member DFH$SIP1
+
+     Change SEC=NO to SEC=YES
+
+     Add a line (type I1 left to any line), then type "SPOOL=YES,". Press enter
+     
+     Enter "SAVE" in the command line underneath.
+     Stop then restart CICS
+
+##5. (option 2) In case you want to re-assemble the SIT
    ### 5.1 Change the SIT table
 
-	   To activate the spool option in order to submit a JOB through CICS you should alter the SIT table.
-	   The source for the default one is located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
+	  You have a the source for the default one is located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
 	   
-	   Change the line 76000 from "SPOOL=NO"  to SPOOL=YES.
+	   Make your changes as you want
 	   Ps : First use ISPF menu 3.4 to locate DFH320.CICS.ADFHSAMP.
 			Type "e" in the space left to the DATASET's name
 			then type "e" left to the dataset's DFHSIT$$ name.
