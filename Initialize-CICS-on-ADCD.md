@@ -2,7 +2,7 @@
 
 # 1. First install z/OS
 * Follow this awesome tutorial http://pastebin.com/raw/umhdBsPu   
-*Ps: in the communication section, use rather this configuration :*
+*Ps: in the communication section, use rather this configuration :
  ```
 MAKE IT LOOK LIKE THIS:
 000090 DEVICE CTCA1 CTC e20
