@@ -5,7 +5,6 @@
 * Ps: in the communication section, use rather this configuration :    
 
 ```
-MAKE IT LOOK LIKE THIS:
 000090 DEVICE CTCA1 CTC e20
 000091 LINK CTC1 CTC 1 CTCA1
 000092
