@@ -30,15 +30,16 @@ In The c3270 You Opened first type: S CICSTS32
 ## 4. Stop CICS
 In The c3270 you opened first type: F CICSTS32,CEMT P SHUTDOWN IMM
    
-## 5. (option 1) Activate the SPOOL
+## 5. (option 1) Activate the SPOOL via SIT override
 * Navigate to DFH320.SYSIN and edit the member DFH$SIP1
 * Add a line (type I1 left to TCT=NO), then type "SPOOL=YES,".
 * Enter "SAVE" in the command line underneath.
 * Stop then restart CICS
 
-## 5. (option 2) In case you want to re-assemble the SIT
-   ### 5.1 Change the SIT table
-	  You have a the source for the default one is located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
+## 6. (option 2) In case you want to re-assemble the SIT
+   Some options cannot be overriden, so you need to reassemble the SIT table. SPOOL can be overriden but for the sake of argument, I'll detail how to do it in case.
+   ### 6.1 Change the SIT table
+	  You have a the source for the default SIT located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
 	   Make your changes as you want
 	   Ps : First use ISPF menu 3.4 to locate DFH320.CICS.ADFHSAMP.
 			Type "e" in the space left to the DATASET's name
