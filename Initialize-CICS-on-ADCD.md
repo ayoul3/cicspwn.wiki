@@ -38,14 +38,14 @@ In The c3270 you opened first type: F CICSTS32,CEMT P SHUTDOWN IMM
 
 ## 6. (option 2) In case you want to re-assemble the SIT
    Some options cannot be overriden, so you need to reassemble the SIT table. SPOOL can be overriden but for the sake of argument, I'll detail how to do it in case.
-   ### 6.1 Change the SIT table
-	  You have a the source for the default SIT located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
-	   Make your changes as you want
-	   Ps : First use ISPF menu 3.4 to locate DFH320.CICS.ADFHSAMP.
-			Type "e" in the space left to the DATASET's name
-			then type "e" left to the dataset's DFHSIT$$ name.
 
-   ### 5.2 Compile the new SIT table
+### 6.1 Change the SIT table
+You have a the source for the default SIT located in DFH320.CICS.ADFHSAMP(DFHSIT$$)
+Make your changes as you want
+Ps : First use ISPF menu 3.4 to locate DFH320.CICS.ADFHSAMP.
+Type "e" in the space left to the DATASET's name, then type "e" left to the dataset's DFHSIT$$ name.
+
+### 5.2 Compile the new SIT table
    Submit the following JOB to compile the SIT table  
    ```
    //CICSASM JOB (1234566),CLASS=A
@@ -58,12 +58,12 @@ In The c3270 you opened first type: F CICSTS32,CEMT P SHUTDOWN IMM
    ```	 
    The new SIT table is produced in DFH320.CICS.SDFHAUTH(DFHSIT)
 
-   ### 5.3 Replace the existing SIT Table
+### 5.3 Replace the existing SIT Table
 * Open the PDS DFH320.CICS.SDFHAUTH ("e" left to the name of the PDS when using ISPF menu 3.4)
 * Put "/" in front of DFHSIT6$ and choose the rename option to give it another name (DFHSIT5$ for instance)
  * Same for DFHSIT but this time make it DFHSIT6$
  
-   ### 5.4 Stop CICS and Start it again	
+### 5.4 Stop CICS and Start it again	
 * F CICSTS32,CEMT P SHUTDOWN IMM
 * (wait 30 seconds)
 * S CICSTS32
